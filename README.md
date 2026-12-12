@@ -2,6 +2,8 @@
 
 A static KTU 2024 scheme pass mark calculator for courses assessed as **40 CIE + 60 ESE**. Enter an internal mark from 0 to 40 to see the minimum end semester exam mark needed to meet both requirements:
 
+**Live calculator:** https://abijithka02.github.io/ktu-pass-mark/
+
 - At least **24/60** in the ESE (40%).
 - At least **50/100** across CIE and ESE (50%).
 
