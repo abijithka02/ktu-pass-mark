@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102521" />
+    <meta name="description" content="Find the minimum end semester exam mark needed to pass a KTU 2024 scheme course with 40 internal and 60 exam marks." />
+    <title>Passmark — KTU Exam Mark Calculator</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Passmark home">
+          <span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>passmark<span class="brand-stop">.</span></span>
+        </a>
+        <span class="header-tag">KTU 2024 SCHEME</span>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> KNOW YOUR TARGET</div>
+            <h1 id="page-title">How much do you need in the <em>final exam?</em></h1>
+            <p class="hero-description">Enter your internal mark. Get the minimum end semester exam score you need to pass, with the calculation shown clearly.</p>
+
+            <div class="rule-summary" aria-label="Passing requirements">
+              <div class="rule-item">
+                <span class="rule-number">01</span>
+                <span><strong>At least 24 / 60</strong><small>in the end semester exam</small></span>
+              </div>
+              <div class="rule-item">
+                <span class="rule-number">02</span>
+                <span><strong>At least 50 / 100</strong><small>internal + exam combined</small></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="calculator-card" id="calculator" aria-labelledby="calculator-title">
+            <div class="card-topline"><span>YOUR PASS TARGET</span><span class="card-topline-mark">40 + 60 = 100</span></div>
+            <h2 id="calculator-title">Find your required mark</h2>
+            <p class="card-intro">For courses with <strong>40 internal marks</strong> and a <strong>60-mark ESE</strong>.</p>
+
+            <form id="calculator-form" novalidate>
+              <label for="internal-mark">Your internal mark</label>
+              <div class="input-wrap">
+                <input id="internal-mark" name="internal-mark" type="number" min="0" max="40" step="1" inputmode="numeric" placeholder="e.g. 26" aria-describedby="mark-hint mark-error" required />
+                <span class="input-suffix">/ 40</span>
+              </div>
+              <p class="field-hint" id="mark-hint">Enter a whole number from 0 to 40.</p>
+              <p class="field-error" id="mark-error" role="alert" hidden></p>
+              <button class="calculate-button" type="submit">Calculate my target <span aria-hidden="true">↗</span></button>
+            </form>
+
+            <div class="try-examples"><span>TRY AN EXAMPLE</span><div class="example-buttons"><button type="button" data-example="10">10 / 40</button><button type="button" data-example="25">25 / 40</button><button type="button" data-example="40">40 / 40</button></div></div>
+
+            <section class="result" id="result" aria-live="polite" aria-atomic="true" hidden>
+              <div class="result-heading">YOUR MINIMUM ESE TARGET</div>
+              <div class="result-main"><span id="required-mark">24</span><span class="result-denominator">/ 60</span></div>
+              <p class="result-sentence" id="result-sentence"></p>
+              <div class="result-breakdown">
+                <div><span>Exam minimum</span><strong>24 / 60</strong></div>
+                <div><span>For 50 total</span><strong id="total-needed">24 / 60</strong></div>
+                <div class="result-breakdown-final"><span>Required: the higher mark</span><strong id="final-needed">24 / 60</strong></div>
+              </div>
+              <p class="result-note">This is the exact minimum, not a safety margin.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="explanation" aria-labelledby="how-title">
+          <div class="explanation-title"><span class="section-kicker">THE MATH, MADE SIMPLE</span><h2 id="how-title">Two rules. One clear answer.</h2></div>
+          <div class="explanation-content"><p>To pass, you must meet <strong>both</strong> requirements. We calculate <strong>50 − your internal mark</strong>, then compare that with the <strong>24-mark ESE minimum</strong>. The higher number is your target.</p><div class="formula">Required ESE = max(24, 50 − internal mark)</div></div>
+        </section>
+
+        <aside class="scope-note"><span class="scope-icon" aria-hidden="true">i</span><p><strong>Check your course scheme.</strong> This calculator is for KTU 2024 scheme courses assessed out of 40 CIE + 60 ESE. Different course splits, CIE-only courses, exam eligibility, and any later regulation changes need separate checks. This estimate does not confirm eligibility or an official result.</p></aside>
+      </main>
+
+      <footer class="site-footer"><span>Made for clearer exam planning.</span><div><a href="https://www.ktubbabca.in/faq/ktu-2024-passing-criteria" target="_blank" rel="noopener noreferrer">Criteria explained</a><a href="https://me.cet.ac.in/downloads/26-09-2025/B.Tech%20Academic%20Regulations%20KTU%202024%20Scheme.pdf#page=32" target="_blank" rel="noopener noreferrer">KTU regulation R 7.17</a></div></footer>
+    </div>
+  </body>
+</html>
